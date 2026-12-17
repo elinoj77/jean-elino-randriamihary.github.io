@@ -1,8 +1,42 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administration | Site académique</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<header class="hero"><nav><a class="brand" href="index.html">JE<span>.</span></a><a href="index.html">Voir le site</a></nav><div class="intro"><p class="eyebrow">ESPACE PRIVÉ</p><h1>Administration</h1><p class="lead">Connexion et gestion des publications.</p></div></header>
-<main class="section"><h2>Configuration nécessaire</h2><p class="muted">L'espace administrateur nécessite une configuration d'authentification et de stockage. Cette version de démonstration n'est pas encore connectée à une base de données : ne saisis pas de mot de passe ici.</p><p>La prochaine étape sera de configurer un service gratuit compatible, puis de protéger l'accès administrateur.</p><p><a href="index.html">← Retour au site</a></p></main>
-<footer>© <span id="year"></span> RANDRIAMIHARY Jean Elino</footer><script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration — RANDRIAMIHARY Jean Elino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="admin.js"></script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <div class="admin-top"><a href="index.html">← Retour au site</a><button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">☾</button></div>
+    <section class="admin-panel">
+      <div class="brand"><span class="brand-mark">JE</span><span><strong>RANDRIAMIHARY</strong><small>ESPACE D'ADMINISTRATION</small></span></div>
+      <div id="loginView">
+        <p class="eyebrow eyebrow-light" style="margin-top:32px">ACCÈS PRIVÉ</p><h1>Administration</h1>
+        <p>Connectez-vous avec le compte autorisé à gérer les publications académiques.</p>
+        <form id="loginForm">
+          <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required></div>
+          <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required></div>
+          <button class="admin-button" type="submit">Se connecter</button>
+        </form>
+      </div>
+      <div id="dashboardView" class="hidden">
+        <p class="eyebrow eyebrow-light" style="margin-top:32px">BIBLIOTHÈQUE</p><h1>Gérer les publications</h1>
+        <p id="userLabel"></p>
+        <form id="uploadForm">
+          <div class="field"><label for="docTitle">Titre du document</label><input id="docTitle" required maxlength="180"></div>
+          <div class="field"><label for="docDescription">Description</label><textarea id="docDescription" rows="3"></textarea></div>
+          <div class="field"><label for="docCategory">Catégorie</label><input id="docCategory" placeholder="Mémoire, Article, Rapport…"></div>
+          <div class="field"><label for="docFile">Fichier à publier</label><input id="docFile" type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip"></div>
+          <label class="field" style="display:flex;grid-template-columns:auto 1fr;align-items:center"><input id="publishNow" type="checkbox"> Publier immédiatement</label>
+          <button class="admin-button" type="submit">Téléverser le document</button>
+        </form>
+        <button class="admin-button" id="logoutButton" type="button" style="background:#697789">Se déconnecter</button>
+      </div>
+      <div class="admin-message" id="adminMessage" role="status"></div>
+      <p style="font-size:10px;margin-top:24px">L'accès effectif nécessite la configuration des utilisateurs, des politiques RLS et du stockage Supabase.</p>
+    </section>
+  </div>
+</body>
+</html>
