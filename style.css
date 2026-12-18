@@ -1162,4 +1162,90 @@ textarea {
     animation-iteration-count: 1 !important;
   }
   }
+
+
+/* ==========================================
+   PAGES ACADÉMIQUES COMPLÉMENTAIRES
+========================================== */
+
+.content-card {
+  background: var(--surface);
+  border: 1px solid var(--border, #e5e9ef);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 8px 25px rgba(20, 43, 73, 0.05);
+}
+
+.content-card h3 {
+  color: var(--navy);
+  font-family: "Playfair Display", serif;
+  margin-bottom: 16px;
+}
+
+.content-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border, #e5e9ef);
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+}
+
+.info-list strong {
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
+.info-list span {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.page-nav-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.page-nav-links a {
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-nav-links a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(20, 43, 73, 0.1);
+}
+
+.page-nav-links .view-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (max-width: 850px) {
+  .page-nav-links {
+    grid-template-columns: 1fr;
+  }
+
+  .content-card {
+    padding: 22px;
+  }
+   }
+   
   
