@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://elinoj77.github.io/jean-elino-randriamihary.github.io/sitemap.xml
